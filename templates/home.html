@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>Language models built with the people who speak the language</h1>
+  <p>Most AI models handle Indonesia's regional languages far worse than Bahasa Indonesia.
+     Suara collects sentences from speakers, with their consent, to adapt small open models
+     to these languages. You decide how your words are used, and you can take them back at any time.</p>
+  <a class="button" href="{{ url_for('contribute') }}">Contribute a sentence</a>
+</section>
+
+<section>
+  <h2>Progress by language</h2>
+  <p class="muted">{{ s.total }} sentences so far{% if s.withdrawn %}, {{ s.withdrawn }} withdrawn by their writers{% endif %}.
+     Goal: {{ GOAL }} per language for a first fine-tuning test.</p>
+  <ul class="bars">
+  {% for code in s.order %}
+    {% set n = s.counts[code] %}
+    <li>
+      <span class="label">{{ LANGUAGES[code] }}</span>
+      <span class="track"><span class="fill" style="width: {{ [100, (n * 100 / GOAL)|round(1)]|min }}%"></span></span>
+      <span class="num">{{ n }}</span>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section class="grid">
+  <div>
+    <h3>1. Speakers contribute</h3>
+    <p>Translate a short Indonesian sentence into your language, or write your own.</p>
+  </div>
+  <div>
+    <h3>2. You choose the uses</h3>
+    <p>Training a model, publishing in an open dataset, or both. Each sentence gets a code to withdraw it.</p>
+  </div>
+  <div>
+    <h3>3. Open models improve</h3>
+    <p>Consented sentences fine-tune small open models. Scores per language are public.</p>
+  </div>
+</section>
+{% endblock %}

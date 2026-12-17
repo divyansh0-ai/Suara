@@ -1,0 +1,5 @@
+# For the model experiments in this folder. Free Google Colab already has most of these.
+torch
+transformers>=4.40
+peft>=0.10
+pandas

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Model scores{% endblock %}
+{% block body %}
+<h1>How well does a small open model handle each language?</h1>
+<p>We score {{ d.model }} on {{ d.dataset }} from the
+   <a href="https://github.com/IndoNLP/nusax">NusaX</a> dataset. The score is bits per character:
+   how many bits the model needs, on average, to predict each character. Lower is better.</p>
+{% if d.measured %}
+  <p class="muted">Measured {{ d.date }}.</p>
+  <table>
+    <thead><tr><th>Model</th><th>Indonesian</th><th>Javanese</th><th>Sundanese</th></tr></thead>
+    <tbody>
+    {% for r in d.rows %}
+      <tr><td>{{ r.label }}</td>
+        {% for k in ['ind', 'jav', 'sun'] %}<td>{{ '%.3f'|format(r[k]) if r[k] is not none else '·' }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if d.notes %}<p>{{ d.notes }}</p>{% endif %}
+{% else %}
+  <div class="alert">Not measured yet. The scripts are in the
+    <a href="{{ REPO_URL }}/tree/main/research">research folder</a>; results will appear here once they've run.</div>
+{% endif %}
+<h2>Method</h2>
+<ol>
+  <li>Score the base model on the same 400 sentences in Indonesian, Javanese and Sundanese.</li>
+  <li>Fine-tune a small LoRA adapter on about 600 Javanese sentences.</li>
+  <li>Score again on the 400 sentences the adapter never saw, in all three languages.</li>
+</ol>
+<p class="muted">Bits per character measures how well a model predicts text, not whether it understands it.
+   Native speakers still need to judge real outputs.</p>
+{% endblock %}

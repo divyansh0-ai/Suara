@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Withdraw{% endblock %}
+{% block body %}
+<h1>Take back a sentence</h1>
+<p>Enter the code you got after contributing. The sentence is deleted and won't be used for training
+   or published. Models already trained on it are not changed, but it is left out of every later version.</p>
+{% if message %}<div class="alert {{ message[0] }}">{{ message[1] }}</div>{% endif %}
+<form method="post" class="card">
+  <label>Withdrawal code <input type="text" name="code" maxlength="20" required autocomplete="off"></label>
+  <button type="submit" class="button">Withdraw</button>
+</form>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Contribute{% endblock %}
+{% block body %}
+<h1>Contribute a sentence</h1>
+{% if errors %}<div class="alert error"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" class="card">
+  <input type="hidden" name="prompt" value="{{ prompt_id }}">
+  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <label>Your language
+    <select name="lang" required>
+      <option value="">Choose…</option>
+      {% for code, name in LANGUAGES.items() %}
+      <option value="{{ code }}" {% if form.get('lang') == code %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <fieldset>
+    <legend>What are you writing?</legend>
+    <label class="inline"><input type="radio" name="mode" value="translate" {% if form.get('mode', 'translate') == 'translate' %}checked{% endif %}>
+      A translation of this sentence:</label>
+    <blockquote>{{ prompt }} <a class="small" href="{{ url_for('contribute') }}">another one</a></blockquote>
+    <label class="inline"><input type="radio" name="mode" value="free" {% if form.get('mode') == 'free' %}checked{% endif %}>
+      My own sentence about daily life in my area</label>
+  </fieldset>
+
+  <label>Your sentence
+    <textarea name="text" rows="3" maxlength="500" required>{{ form.get('text', '') }}</textarea>
+  </label>
+  <p class="muted small">Please don't include names, phone numbers, addresses or anything private.</p>
+
+  <label>Nickname (optional, never shown publicly)
+    <input type="text" name="pseudonym" maxlength="40" value="{{ form.get('pseudonym', '') }}">
+  </label>
+
+  <fieldset>
+    <legend>How may we use it?</legend>
+    <label class="inline"><input type="checkbox" name="consent_train" value="yes" {% if form.get('consent_train') %}checked{% endif %}>
+      Use it to train open language models</label>
+    <label class="inline"><input type="checkbox" name="consent_publish" value="yes" {% if form.get('consent_publish') %}checked{% endif %}>
+      Publish it in an open dataset, under this license:</label>
+    <select name="license">
+      {% for key, desc in licenses.items() %}
+      <option value="{{ key }}" {% if form.get('license') == key %}selected{% endif %}>{{ desc }}</option>
+      {% endfor %}
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Please confirm</legend>
+    <label class="inline"><input type="checkbox" name="own_words" value="yes" required> I wrote this myself</label>
+    <label class="inline"><input type="checkbox" name="adult" value="yes" required> I am 18 or older</label>
+  </fieldset>
+
+  <button type="submit" class="button">Send sentence</button>
+</form>
+{% endblock %}

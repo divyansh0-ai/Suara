@@ -1,0 +1,21 @@
+# One-click setup on Render: New > Blueprint, then pick this repo.
+services:
+  - type: web
+    name: suara
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: suara-db
+          property: connectionString
+      - key: ADMIN_TOKEN        # used to download consented data; find it in the Environment tab
+        generateValue: true
+      - key: REPO_URL
+        value: https://github.com/divyansh0-ai/Suara
+
+databases:
+  - name: suara-db
+    plan: free

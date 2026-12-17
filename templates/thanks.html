@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Thank you{% endblock %}
+{% block body %}
+<h1>Thank you</h1>
+<p>Your {{ lang }} sentence was saved.</p>
+<div class="card">
+  <p>Your withdrawal code:</p>
+  <p class="code">{{ code }}</p>
+  <p class="muted">Save it now. It is shown only once, and we don't store it in a readable form.
+     Enter it on the <a href="{{ url_for('withdraw') }}">Withdraw</a> page to delete this sentence at any time.</p>
+</div>
+<p><a class="button" href="{{ url_for('contribute') }}">Add another</a></p>
+{% endblock %}

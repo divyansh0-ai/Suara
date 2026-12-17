@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Privacy{% endblock %}
+{% block body %}
+<h1>What we keep and why</h1>
+<ul>
+  <li><strong>Kept:</strong> your sentence, its language, the uses you allowed, the license you chose,
+      an optional nickname and the time. No email, phone, account or location.</li>
+  <li><strong>Your code:</strong> we store only a scrambled form (a hash) of your withdrawal code, so we can't read it back.</li>
+  <li><strong>Withdrawing:</strong> deletes the sentence and nickname. An empty record stays so totals stay honest.</li>
+  <li><strong>Shown publicly:</strong> only counts per language. Sentences are never listed on this site.</li>
+  <li><strong>Shared:</strong> only sentences you allowed to be published, under the license you chose, without your nickname.</li>
+  <li><strong>Visits:</strong> your IP address is held in memory for up to an hour to limit spam, and not saved.</li>
+</ul>
+<p class="muted">This is an early prototype run by an independent student builder. Questions:
+   open an issue on <a href="{{ REPO_URL }}/issues">GitHub</a>.</p>
+{% endblock %}

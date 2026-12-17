@@ -1,0 +1,11 @@
+{
+  "measured": false,
+  "date": null,
+  "model": "Qwen/Qwen2.5-0.5B",
+  "dataset": "NusaX test split, 400 parallel sentences per language",
+  "rows": [
+    {"label": "Base model", "ind": null, "jav": null, "sun": null},
+    {"label": "After LoRA fine-tuning on Javanese", "ind": null, "jav": null, "sun": null}
+  ],
+  "notes": ""
+}
